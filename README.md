@@ -1,78 +1,27 @@
 # @uilo/test-utils
 
-> 发布状态：暂不对外发布；对外分发方式待确认。
+> Uilo 共享测试工具：隔离目录、条件等待、重试、脱敏、截图高亮与 HTML 报告
 
-Uilo 各子仓共享的测试工具库：隔离目录、条件等待、重试、脱敏、截图高亮与 HTML 报告。所有子仓只维护一份实现，第三方项目可直接复用。
+## 用途
 
-## 安装
+测试基础设施：隔离目录、条件等待、重试、脱敏、截图高亮与 HTML 报告。
 
-```bash
-pnpm add -D @uilo/test-utils
-```
+## 命令
 
-Playwright 相关能力需要 `@playwright/test`（可选 peer，`>=1.49.0`）：
+| 命令             | 说明     |
+| ---------------- | -------- |
+| `pnpm build`     | 构建     |
+| `pnpm typecheck` | 类型检查 |
+| `pnpm lint`      | 代码检查 |
+| `pnpm test`      | 运行测试 |
+| `pnpm format`    | 格式化   |
 
-```bash
-pnpm add -D @playwright/test
-```
+## 环境变量
 
-## 核心 API
+无。
 
-```ts
-import { createTempDir, removeTempDir, retry, waitFor, maskEmail, redact } from '@uilo/test-utils';
-```
+## 规则与克隆
 
-| API                               | 用途                                                   |
-| --------------------------------- | ------------------------------------------------------ |
-| `withTempDir(fn, options?)`       | 创建独立临时目录，任务结束（含异常）自动清理           |
-| `createTempDir` / `removeTempDir` | 手动管理临时目录                                       |
-| `waitFor(probe, options?)`        | 条件轮询，命中即返回；支持超时、间隔与 `AbortSignal`   |
-| `retry(task, options?)`           | 指数退避重试，支持次数、`shouldRetry` 与 `AbortSignal` |
-| `maskEmail(value)`                | 邮箱掩码（`al***@example.com`）                        |
-| `redact(value)`                   | 递归脱敏敏感键（password/token/secret 等）与邮箱       |
-
-所有等待都使用条件轮询，不提供固定 `sleep`。
-
-## Playwright
-
-```ts
-import { captureStep, highlight, shotCss } from '@uilo/test-utils/playwright';
-
-test('登录', async ({ page }, testInfo) => {
-  await page.goto('/login');
-  await captureStep(page, testInfo, '01-entry', { selector: '#login-form' });
-  await page.fill('#email', 'test@example.com');
-  await captureStep(page, testInfo, '02-process', { selector: '#submit', kind: 'focus' });
-  await expect(page.getByRole('heading', { name: '工作台' })).toBeVisible();
-  await captureStep(page, testInfo, '03-result', { selector: 'main' });
-});
-```
-
-- 高亮色固定：焦点 `#4F7CFF`、before `#F43F5E`、after `#22C55E`；2px outline + 3px offset + 6px halo。
-- 高亮样式只在截图时注入，不进入产品 CSS。
-- `captureStep` 会等待目标可见、截图、断言文件非空并附加到 `testInfo`；目标不可见直接报错。
-
-### HTML 报告
-
-```ts
-// playwright.config.ts
-export default defineConfig({
-  reporter: [
-    ['list'],
-    ['@uilo/test-utils/reporter', { outputDir: 'tests/e2e/artifacts/report', runId: 'local' }],
-  ],
-});
-```
-
-报告输出 `index.html`（结论、用例状态、失败错误、截图、环境）与 `report.json`（可复核依据）；截图内嵌为 base64，单文件离线可打开。
-
-## 第三方使用（规划）
-
-- 暂不发布 npm，也不公开仓库；确认分发方式后再补充安装与引用说明。
-- 设计约束保持不变：无内部私有依赖，Playwright 是独立子路径与可选 peer，语义化版本，MIT。
-
-## 约束
-
-- 子仓测试不得复制临时目录、等待/重试、截图高亮与报告逻辑，统一依赖本包。
-- 新增能力先补本包测试，再在子仓接入。
-- 截图与报告路径、命名、视口遵循 `docs/agents/testing/测试环境与纪律.md`。
+- 共用规则：`docs/agents/AGENTS.md`；本仓差异：`AGENTS.md`。
+- 独立克隆需带规则 submodule：`git clone --recurse-submodules <repo>`。
+- 规则只在规则子仓修改，本仓只更新 submodule 指针。
