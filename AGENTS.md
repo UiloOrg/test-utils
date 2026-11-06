@@ -10,9 +10,9 @@
 
 ## 强制读取
 
-- `docs/agents/测试框架.md`
-- `docs/agents/测试环境与纪律.md`
-- `docs/agents/代码规范.md`
+- `docs/agents/testing/测试框架.md`
+- `docs/agents/testing/测试环境与纪律.md`
+- `docs/agents/core/代码规范.md`
 
 ## 强制红线
 
