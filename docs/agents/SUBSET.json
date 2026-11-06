@@ -1,0 +1,12 @@
+{
+  "source": "UiloOrg/agent-rules",
+  "sourceCommit": "5e9d204",
+  "profile": "test_utils",
+  "generatedAt": "2026-11-06",
+  "files": [
+    "代码规范.md",
+    "测试框架.md",
+    "测试环境与纪律.md"
+  ],
+  "note": "生成物，勿手改；独立规则放 docs/agents.local/"
+}
