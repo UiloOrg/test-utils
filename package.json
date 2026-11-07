@@ -42,7 +42,7 @@
     "format": "prettier --write .",
     "test:coverage": "vitest run --coverage --coverage.reportsDirectory=coverage --coverage.reporter=json-summary --coverage.reporter=text",
     "format:check": "prettier --check .",
-    "ci": "node scripts/ci.mjs",
+    "ci": "uilo-ci",
     "test:rules": "uilo-rules check"
   },
   "peerDependencies": {
@@ -56,6 +56,7 @@
   "devDependencies": {
     "@playwright/test": "^1.49.1",
     "@types/node": "^22.10.2",
+    "@uilo/cli-config": "^0.1.0",
     "@uilo/cli-rules": "^0.1.0",
     "@uilo/lint-config": "^0.1.0",
     "@vitest/coverage-v8": "^2.1.8",
