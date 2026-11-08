@@ -2,6 +2,22 @@
 
 > Uilo 共享测试工具：隔离目录、条件等待、重试、脱敏、截图高亮与 HTML 报告
 
+## 安装
+
+```bash
+pnpm add -D @uilo/test-utils
+```
+
+## 使用
+
+```ts
+import { waitFor, withTempDir } from '@uilo/test-utils';
+
+await withTempDir(async (dir) => {
+  await waitFor(() => existsSync(join(dir, 'ready')), { timeoutMs: 5_000 });
+});
+```
+
 ## 用途
 
 测试基础设施：隔离目录、条件等待、重试、脱敏、截图高亮与 HTML 报告。
