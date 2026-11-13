@@ -4,7 +4,6 @@
   "description": "Uilo 共享测试工具：隔离目录、条件等待、重试、脱敏、截图高亮与 HTML 报告",
   "type": "module",
   "license": "MIT",
-  "private": true,
   "sideEffects": false,
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
@@ -31,7 +30,8 @@
     "LICENSE"
   ],
   "publishConfig": {
-    "access": "public"
+    "registry": "http://localhost:4873",
+    "access": "restricted"
   },
   "scripts": {
     "build": "tsup src/index.ts src/playwright.ts src/reporter.ts --format esm,cjs --dts --clean",
