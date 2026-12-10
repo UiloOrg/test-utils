@@ -8,13 +8,6 @@
 - 定位：共享测试工具：隔离目录、等待/重试、脱敏、截图高亮、HTML 报告。
 - 命令：`pnpm install`、`pnpm build`、`pnpm test`、`pnpm typecheck`、`pnpm lint`
 
-## 强制读取
-
-- `docs/agents/core/规则体系.md`（必读：规则分层、读取顺序、归属判定）
-- `docs/agents/testing/测试框架.md`
-- `docs/agents/testing/测试环境与纪律.md`
-- `docs/agents/core/代码规范.md`
-
 ## 强制红线
 
 - 子仓只复用，不复制测试基础设施。
