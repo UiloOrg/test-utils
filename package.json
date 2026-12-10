@@ -44,7 +44,8 @@
     "ci": "uilo-ci",
     "test:rules": "uilo-rules validate && uilo-rules check-rules && uilo-rules index --check && uilo-rules check",
     "prepare": "simple-git-hooks",
-    "postinstall": "uilo-rules index --write"
+    "postinstall": "uilo-rules index --write",
+    "release": "uilo-release"
   },
   "peerDependencies": {
     "@playwright/test": ">=1.49.0"
@@ -65,7 +66,8 @@
     "prettier": "^3.4.2",
     "tsup": "^8.3.5",
     "typescript": "^5.7.2",
-    "vitest": "^2.1.8"
+    "vitest": "^2.1.8",
+    "@uilo/cli-publish": "^0.1.0"
   },
   "engines": {
     "node": ">=24"
