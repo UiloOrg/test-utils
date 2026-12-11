@@ -63,34 +63,51 @@ interface Options {
 
 type ReportLang = 'zh' | 'en';
 
-function textsOf(lang: ReportLang) {
-  const zh = lang === 'zh';
+function statusTexts(zh: boolean): Record<Status, string> {
   return {
-    status: {
-      passed: zh ? '通过' : 'Passed',
-      failed: zh ? '失败' : 'Failed',
-      timedOut: zh ? '超时' : 'Timed out',
-      skipped: zh ? '跳过' : 'Skipped',
-      interrupted: zh ? '中断' : 'Interrupted',
-    } as Record<Status, string>,
-    evidence: {
-      ok: zh ? '截图齐全' : 'Screenshots attached',
-      'not-applicable': zh ? '无截图（已声明 not-applicable）' : 'No screenshots (declared not-applicable)',
-      missing: zh ? '缺少截图' : 'Missing screenshots',
-    } as Record<Evidence, string>,
-    title: zh ? 'Uilo E2E 报告' : 'Uilo E2E report',
+    passed: zh ? '通过' : 'Passed',
+    failed: zh ? '失败' : 'Failed',
+    timedOut: zh ? '超时' : 'Timed out',
+    skipped: zh ? '跳过' : 'Skipped',
+    interrupted: zh ? '中断' : 'Interrupted',
+  };
+}
+
+function evidenceTexts(zh: boolean): Record<Evidence, string> {
+  return {
+    ok: zh ? '截图齐全' : 'Screenshots attached',
+    'not-applicable': zh ? '无截图（已声明 not-applicable）' : 'No screenshots (declared not-applicable)',
+    missing: zh ? '缺少截图' : 'Missing screenshots',
+  };
+}
+
+function statsTexts(zh: boolean) {
+  return {
+    total: zh ? '用例' : 'Cases',
+    passed: zh ? '通过' : 'Passed',
+    failed: zh ? '失败' : 'Failed',
+    skipped: zh ? '跳过' : 'Skipped',
+    flaky: zh ? '重试后通过' : 'Passed after retry',
+    shots: zh ? '截图' : 'Screenshots',
+    evidenceMissing: zh ? '证据缺口' : 'Evidence gaps',
+  };
+}
+
+function actionTexts(zh: boolean) {
+  return {
     run: (runId: string, startedAt: string, duration: string) =>
       zh ? `运行 ${runId} · ${startedAt} · 耗时 ${duration}` : `Run ${runId} · ${startedAt} · ${duration}`,
     conclusion: (text: string) => (zh ? `结论：${text}` : `Conclusion: ${text}`),
-    stats: {
-      total: zh ? '用例' : 'Cases',
-      passed: zh ? '通过' : 'Passed',
-      failed: zh ? '失败' : 'Failed',
-      skipped: zh ? '跳过' : 'Skipped',
-      flaky: zh ? '重试后通过' : 'Passed after retry',
-      shots: zh ? '截图' : 'Screenshots',
-      evidenceMissing: zh ? '证据缺口' : 'Evidence gaps',
-    },
+    retries: (count: number) =>
+      zh ? ` · 重试 ${count} 次` : ` · ${count} ${count === 1 ? 'retry' : 'retries'}`,
+    shots: (count: number) =>
+      zh ? `${count} 张截图` : `${count} ${count === 1 ? 'screenshot' : 'screenshots'}`,
+  };
+}
+
+function metaTexts(zh: boolean) {
+  return {
+    title: zh ? 'Uilo E2E 报告' : 'Uilo E2E report',
     cases: zh ? '用例明细' : 'Test cases',
     noCases: zh ? '没有用例。' : 'No test cases.',
     footer: zh
@@ -99,17 +116,30 @@ function textsOf(lang: ReportLang) {
     note: zh
       ? '证据缺口：未提供截图，且未标注 screenshots: not-applicable。'
       : 'Evidence gap: no screenshot was provided and screenshots: not-applicable was not declared.',
+    langLabel: zh ? 'English' : '中文',
+    langHref: zh ? 'index.en.html' : 'index.html',
+    langCode: zh ? 'zh-CN' : 'en',
+  };
+}
+
+function errorTexts(zh: boolean) {
+  return {
     error: zh ? '错误' : 'Error',
     stdout: zh ? '标准输出' : 'Standard output',
     stderr: zh ? '标准错误' : 'Standard error',
     annotations: zh ? '标注' : 'Annotations',
-    retries: (count: number) =>
-      zh ? ` · 重试 ${count} 次` : ` · ${count} ${count === 1 ? 'retry' : 'retries'}`,
-    shots: (count: number) =>
-      zh ? `${count} 张截图` : `${count} ${count === 1 ? 'screenshot' : 'screenshots'}`,
-    langLabel: zh ? 'English' : '中文',
-    langHref: zh ? 'index.en.html' : 'index.html',
-    langCode: zh ? 'zh-CN' : 'en',
+  };
+}
+
+function textsOf(lang: ReportLang) {
+  const zh = lang === 'zh';
+  return {
+    status: statusTexts(zh),
+    evidence: evidenceTexts(zh),
+    stats: statsTexts(zh),
+    ...actionTexts(zh),
+    ...metaTexts(zh),
+    ...errorTexts(zh),
   };
 }
 
@@ -217,52 +247,60 @@ function statsOf(cases: CaseRow[]): Stats {
   return stats;
 }
 
-function verdictOf(
-  stats: Stats,
-  lang: ReportLang,
-): { label: string; tone: string; text: string } {
-  const zh = lang === 'zh';
-  if (stats.total === 0) {
-    return {
-      label: zh ? '无有效用例' : 'No valid cases',
-      tone: 'warn',
-      text: zh ? '本次运行没有发现可执行的 E2E 用例。' : 'No executable E2E cases were found in this run.',
-    };
-  }
-  if (stats.failed > 0) {
-    return {
-      label: zh ? '未通过' : 'Failed',
-      tone: 'fail',
-      text: zh
-        ? `共 ${stats.total} 项，失败 ${stats.failed} 项。`
-        : `${stats.total} cases, ${stats.failed} failed.`,
-    };
-  }
-  if (stats.evidenceMissing > 0) {
-    return {
-      label: zh ? '通过但有证据缺口' : 'Passed with evidence gaps',
-      tone: 'warn',
-      text: zh
-        ? `用例全部通过，但 ${stats.evidenceMissing} 项缺少截图且未声明 not-applicable。`
-        : `All cases passed, but ${stats.evidenceMissing} lack screenshots and did not declare not-applicable.`,
-    };
-  }
-  if (stats.passed === 0) {
-    return {
-      label: zh ? '跳过' : 'Skipped',
-      tone: 'skip',
-      text: zh
-        ? `共 ${stats.total} 项，全部跳过，未验证任何功能。`
-        : `${stats.total} cases, all skipped; no functionality was verified.`,
-    };
-  }
-  return {
+interface Verdict {
+  label: string;
+  tone: string;
+  text: string;
+}
+
+type VerdictKind = 'empty' | 'failed' | 'evidence' | 'skipped' | 'passed';
+
+const verdicts: Record<VerdictKind, (stats: Stats, zh: boolean) => Verdict> = {
+  empty: (_stats, zh) => ({
+    label: zh ? '无有效用例' : 'No valid cases',
+    tone: 'warn',
+    text: zh ? '本次运行没有发现可执行的 E2E 用例。' : 'No executable E2E cases were found in this run.',
+  }),
+  failed: (stats, zh) => ({
+    label: zh ? '未通过' : 'Failed',
+    tone: 'fail',
+    text: zh
+      ? `共 ${stats.total} 项，失败 ${stats.failed} 项。`
+      : `${stats.total} cases, ${stats.failed} failed.`,
+  }),
+  evidence: (stats, zh) => ({
+    label: zh ? '通过但有证据缺口' : 'Passed with evidence gaps',
+    tone: 'warn',
+    text: zh
+      ? `用例全部通过，但 ${stats.evidenceMissing} 项缺少截图且未声明 not-applicable。`
+      : `All cases passed, but ${stats.evidenceMissing} lack screenshots and did not declare not-applicable.`,
+  }),
+  skipped: (stats, zh) => ({
+    label: zh ? '跳过' : 'Skipped',
+    tone: 'skip',
+    text: zh
+      ? `共 ${stats.total} 项，全部跳过，未验证任何功能。`
+      : `${stats.total} cases, all skipped; no functionality was verified.`,
+  }),
+  passed: (stats, zh) => ({
     label: zh ? '通过' : 'Passed',
     tone: 'pass',
     text: zh
       ? `共 ${stats.total} 项，通过 ${stats.passed} 项。`
       : `${stats.total} cases, ${stats.passed} passed.`,
-  };
+  }),
+};
+
+function verdictKind(stats: Stats): VerdictKind {
+  if (stats.total === 0) return 'empty';
+  if (stats.failed > 0) return 'failed';
+  if (stats.evidenceMissing > 0) return 'evidence';
+  if (stats.passed === 0) return 'skipped';
+  return 'passed';
+}
+
+function verdictOf(stats: Stats, lang: ReportLang): Verdict {
+  return verdicts[verdictKind(stats)](stats, lang === 'zh');
 }
 
 function readCommit(): string {

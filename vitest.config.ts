@@ -1,8 +1,3 @@
-import { defineConfig } from 'vitest/config';
+import { defineNodeTestConfig } from '@uilo/config/test/node';
 
-export default defineConfig({
-  test: {
-    include: ['tests/**/*.test.ts'],
-    environment: 'node',
-  },
-});
+export default defineNodeTestConfig();
