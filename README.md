@@ -1,14 +1,23 @@
 # @uilo/test-utils
 
-> Uilo 共享测试工具：隔离目录、条件等待、重试、脱敏、截图高亮与 HTML 报告
+English | [简体中文](https://github.com/UiloOrg/test-utils/blob/main/README.zh-CN.md)
 
-## 安装
+> Auto-generated. Edit `content/zh-CN.md` in this package, then run `pnpm docs:gen`.
+
+Shared Uilo test utilities: isolated directories, condition waits, retries, redaction, screenshot highlights and HTML reports.
+
+- Category: Tools
+- Since: 0.1.2
+- Repository: [UiloOrg/test-utils](https://github.com/UiloOrg/test-utils)
+- Documentation: [uiloorg.github.io/cli/packages/test-utils](https://uiloorg.github.io/cli/packages/test-utils)
+
+## Install
 
 ```bash
-pnpm add -D @uilo/test-utils
+pnpm add @uilo/test-utils
 ```
 
-## 使用
+## Usage
 
 ```ts
 import { waitFor, withTempDir } from '@uilo/test-utils';
@@ -18,26 +27,213 @@ await withTempDir(async (dir) => {
 });
 ```
 
-## 用途
+## Boundaries
 
-测试基础设施：隔离目录、条件等待、重试、脱敏、截图高亮与 HTML 报告。
+- Test infrastructure lives only in `@uilo/test-utils`; packages must not reimplement it.
+- Tests use isolated data directories and instances and never touch real user data.
 
-## 命令
+## API
 
-| 命令             | 说明     |
-| ---------------- | -------- |
-| `pnpm build`     | 构建     |
-| `pnpm typecheck` | 类型检查 |
-| `pnpm lint`      | 代码检查 |
-| `pnpm test`      | 运行测试 |
-| `pnpm format`    | 格式化   |
+### Functions
 
-## 环境变量
+#### `shotCss`
 
-无。
+```ts
+shotCss(): string
+```
 
-## 规则与克隆
+**Returns**：`string`
 
-- 共用规则：`docs/agents/AGENTS.md`；本仓差异：`AGENTS.md`。
-- 独立克隆需带规则 submodule：`git clone --recurse-submodules <repo>`。
-- 规则只在规则子仓修改，本仓只更新 submodule 指针。
+#### `highlight`
+
+```ts
+highlight(page: Page, selector: string, kind?: ShotKind, timeoutMs?: number): Promise<void>
+```
+
+| Parameter    | Type       | Default   | Description |
+| ------------ | ---------- | --------- | ----------- |
+| `page`       | `Page`     | —         | —           |
+| `selector`   | `string`   | —         | —           |
+| `kind?`      | `ShotKind` | `'focus'` | —           |
+| `timeoutMs?` | `number`   | `10_000`  | —           |
+
+**Returns**：`Promise<void>`
+
+#### `clearHighlights`
+
+```ts
+clearHighlights(page: Page): Promise<void>
+```
+
+| Parameter | Type   | Default | Description |
+| --------- | ------ | ------- | ----------- |
+| `page`    | `Page` | —       | —           |
+
+**Returns**：`Promise<void>`
+
+#### `captureStep`
+
+```ts
+captureStep(page: Page, testInfo: TestInfo, name: string, options?: CaptureStepOptions): Promise<string>
+```
+
+| Parameter  | Type                 | Default | Description |
+| ---------- | -------------------- | ------- | ----------- |
+| `page`     | `Page`               | —       | —           |
+| `testInfo` | `TestInfo`           | —       | —           |
+| `name`     | `string`             | —       | —           |
+| `options?` | `CaptureStepOptions` | `{}`    | —           |
+
+**Returns**：`Promise<string>`
+
+#### `maskEmail`
+
+```ts
+maskEmail(value: string): string
+```
+
+| Parameter | Type     | Default | Description |
+| --------- | -------- | ------- | ----------- |
+| `value`   | `string` | —       | —           |
+
+**Returns**：`string`
+
+#### `redact`
+
+```ts
+redact<T>(value: T): T
+```
+
+| Parameter | Type | Default | Description |
+| --------- | ---- | ------- | ----------- |
+| `value`   | `T`  | —       | —           |
+
+**Returns**：`T`
+
+#### `retry`
+
+```ts
+retry<T>(task: (attempt: number) => Promise<T>, options?: RetryOptions): Promise<T>
+```
+
+| Parameter  | Type                              | Default | Description |
+| ---------- | --------------------------------- | ------- | ----------- |
+| `task`     | `(attempt: number) => Promise<T>` | —       | —           |
+| `options?` | `RetryOptions`                    | `{}`    | —           |
+
+**Returns**：`Promise<T>`
+
+#### `createTempDir`
+
+```ts
+createTempDir(options?: TempDirOptions): Promise<string>
+```
+
+| Parameter  | Type             | Default | Description |
+| ---------- | ---------------- | ------- | ----------- |
+| `options?` | `TempDirOptions` | `{}`    | —           |
+
+**Returns**：`Promise<string>`
+
+#### `removeTempDir`
+
+```ts
+removeTempDir(dir: string): Promise<void>
+```
+
+| Parameter | Type     | Default | Description |
+| --------- | -------- | ------- | ----------- |
+| `dir`     | `string` | —       | —           |
+
+**Returns**：`Promise<void>`
+
+#### `withTempDir`
+
+```ts
+withTempDir<T>(task: (dir: string) => Promise<T>, options?: TempDirOptions): Promise<T>
+```
+
+| Parameter  | Type                          | Default | Description |
+| ---------- | ----------------------------- | ------- | ----------- |
+| `task`     | `(dir: string) => Promise<T>` | —       | —           |
+| `options?` | `TempDirOptions`              | `{}`    | —           |
+
+**Returns**：`Promise<T>`
+
+#### `waitFor`
+
+```ts
+waitFor<T>(probe: () => T | Promise<T>, options?: WaitForOptions): Promise<T>
+```
+
+| Parameter  | Type                    | Default | Description |
+| ---------- | ----------------------- | ------- | ----------- |
+| `probe`    | `() => T \| Promise<T>` | —       | —           |
+| `options?` | `WaitForOptions`        | `{}`    | —           |
+
+**Returns**：`Promise<T>`
+
+### Classes
+
+#### `HtmlReporter`
+
+```ts
+new HtmlReporter(options?: Options)
+```
+
+| Parameter  | Type      | Default | Description |
+| ---------- | --------- | ------- | ----------- |
+| `options?` | `Options` | `{}`    | —           |
+
+| Member         | Type         | Description |
+| -------------- | ------------ | ----------- |
+| `config`       | `FullConfig` | —           |
+| `cases`        | `unknown`    | —           |
+| `failedBefore` | `unknown`    | —           |
+| `startedAt`    | `unknown`    | —           |
+| `onBegin`      | `void`       | —           |
+| `projectRoot`  | `string`     | —           |
+| `onTestEnd`    | `void`       | —           |
+| `onEnd`        | `void`       | —           |
+| `onError`      | `void`       | —           |
+
+### Type definitions
+
+#### `ShotKind`
+
+```ts
+'focus' | 'before' | 'after';
+```
+
+#### `CaptureStepOptions`
+
+| Field        | Type       | Default | Description |
+| ------------ | ---------- | ------- | ----------- |
+| `selector?`  | `string`   | `—`     | —           |
+| `kind?`      | `ShotKind` | `—`     | —           |
+| `fullPage?`  | `boolean`  | `—`     | —           |
+| `timeoutMs?` | `number`   | `—`     | —           |
+
+#### `RetryOptions`
+
+| Field          | Type                          | Default | Description |
+| -------------- | ----------------------------- | ------- | ----------- |
+| `attempts?`    | `number`                      | `—`     | —           |
+| `delayMs?`     | `number`                      | `—`     | —           |
+| `signal?`      | `AbortSignal`                 | `—`     | —           |
+| `shouldRetry?` | `(error: unknown) => boolean` | `—`     | —           |
+
+#### `TempDirOptions`
+
+| Field     | Type     | Default | Description |
+| --------- | -------- | ------- | ----------- |
+| `prefix?` | `string` | `—`     | —           |
+
+#### `WaitForOptions`
+
+| Field          | Type          | Default | Description |
+| -------------- | ------------- | ------- | ----------- |
+| `timeoutMs?`   | `number`      | `—`     | —           |
+| `intervalMs?`  | `number`      | `—`     | —           |
+| `signal?`      | `AbortSignal` | `—`     | —           |
+| `description?` | `string`      | `—`     | —           |
