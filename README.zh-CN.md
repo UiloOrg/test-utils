@@ -1,12 +1,14 @@
-# @uilo/test-utils
+# 测试基础设施 @uilo/test-utils
 
 [English](https://github.com/UiloOrg/test-utils/blob/main/README.md) | 简体中文
 
 > 自动生成，请修改包内 `content/zh-CN.md` 后运行 `pnpm docs:gen`。
 
-Uilo 共享测试工具：隔离目录、条件等待、重试、脱敏、截图高亮与 HTML 报告。
+提供隔离目录、条件等待、重试、脱敏、截图高亮与 HTML 报告等共享测试能力。
 
-- 分类：工具
+**何时使用**：编写单元测试或 GUI E2E 测试时使用。
+
+- 分类：测试与运行时
 - 起始版本：0.1.2
 - 仓库：[UiloOrg/test-utils](https://github.com/UiloOrg/test-utils)
 - 文档：[uiloorg.github.io/cli/zh-CN/packages/test-utils](https://uiloorg.github.io/cli/zh-CN/packages/test-utils)

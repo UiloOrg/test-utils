@@ -1,12 +1,14 @@
-# @uilo/test-utils
+# Test Utils @uilo/test-utils
 
 English | [简体中文](https://github.com/UiloOrg/test-utils/blob/main/README.zh-CN.md)
 
 > Auto-generated. Edit `content/zh-CN.md` in this package, then run `pnpm docs:gen`.
 
-Shared Uilo test utilities: isolated directories, condition waits, retries, redaction, screenshot highlights and HTML reports.
+Shared test infrastructure: isolated directories, condition waiting, retries, redaction, screenshot highlights and HTML reports.
 
-- Category: Tools
+**When to use**：Use when writing unit tests or GUI E2E tests.
+
+- Category: Testing & Runtime
 - Since: 0.1.2
 - Repository: [UiloOrg/test-utils](https://github.com/UiloOrg/test-utils)
 - Documentation: [uiloorg.github.io/cli/packages/test-utils](https://uiloorg.github.io/cli/packages/test-utils)
