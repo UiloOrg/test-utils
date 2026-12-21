@@ -1,6 +1,8 @@
 import { defineUiloConfig } from '@uilo/config/docs';
+import { cli } from '@uilo/config/rules';
 
 export default defineUiloConfig({
+  rules: cli,
   docs: {
     package: {
       title: {"zh-CN":"测试基础设施","en-US":"Test Utils"},
