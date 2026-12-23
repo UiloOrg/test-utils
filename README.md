@@ -2,8 +2,6 @@
 
 English | [简体中文](https://github.com/UiloOrg/test-utils/blob/main/README.zh-CN.md)
 
-> Auto-generated. Edit `content/zh-CN.md` in this package, then run `pnpm docs:gen`.
-
 Shared test infrastructure: isolated directories, condition waiting, retries, redaction, screenshot highlights and HTML reports.
 
 **When to use**：Use when writing unit tests or GUI E2E tests.

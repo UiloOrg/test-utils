@@ -2,8 +2,6 @@
 
 [English](https://github.com/UiloOrg/test-utils/blob/main/README.md) | 简体中文
 
-> 自动生成，请修改包内 `content/zh-CN.md` 后运行 `pnpm docs:gen`。
-
 提供隔离目录、条件等待、重试、脱敏、截图高亮与 HTML 报告等共享测试能力。
 
 **何时使用**：编写单元测试或 GUI E2E 测试时使用。
