@@ -42,7 +42,7 @@
     "test:coverage": "vitest run --coverage --coverage.reportsDirectory=coverage --coverage.reporter=json-summary --coverage.reporter=text",
     "format:check": "prettier --check .",
     "ci": "uilo-ci",
-    "test:rules": "uilo-rules check",
+    "test:rules": "uilo-agents-md check",
     "prepare": "simple-git-hooks",
     "release": "uilo-release"
   },
@@ -65,7 +65,7 @@
     "vitest": "^2.1.8",
     "@uilo/cli-publish": "^0.1.2",
     "@uilo/config": "^0.2.20",
-    "@uilo/cli-rules": "^0.3.0",
+    "@uilo/cli-agents-md": "^0.4.3",
     "@uilo/cli-ci": "^0.1.0"
   },
   "engines": {
