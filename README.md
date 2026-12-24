@@ -7,7 +7,6 @@ Shared test infrastructure: isolated directories, condition waiting, retries, re
 **When to use**：Use when writing unit tests or GUI E2E tests.
 
 - Category: Testing & Runtime
-- Since: 0.1.2
 - Repository: [UiloOrg/test-utils](https://github.com/UiloOrg/test-utils)
 - Documentation: [uiloorg.github.io/cli/packages/test-utils](https://uiloorg.github.io/cli/packages/test-utils)
 

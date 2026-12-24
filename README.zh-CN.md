@@ -7,7 +7,6 @@
 **何时使用**：编写单元测试或 GUI E2E 测试时使用。
 
 - 分类：测试与运行时
-- 起始版本：0.1.2
 - 仓库：[UiloOrg/test-utils](https://github.com/UiloOrg/test-utils)
 - 文档：[uiloorg.github.io/cli/zh-CN/packages/test-utils](https://uiloorg.github.io/cli/zh-CN/packages/test-utils)
 
