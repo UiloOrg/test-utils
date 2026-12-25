@@ -4,7 +4,7 @@ English | [简体中文](https://github.com/UiloOrg/test-utils/blob/main/README.
 
 Shared test infrastructure: isolated directories, condition waiting, retries, redaction, screenshot highlights and HTML reports.
 
-**When to use**：Use when writing unit tests or GUI E2E tests.
+**When to use**: Use when writing unit tests or GUI E2E tests.
 
 - Category: Testing & Runtime
 - Repository: [UiloOrg/test-utils](https://github.com/UiloOrg/test-utils)
@@ -41,7 +41,7 @@ await withTempDir(async (dir) => {
 shotCss(): string
 ```
 
-**Returns**：`string`
+**Returns**: `string`
 
 #### `highlight`
 
@@ -56,7 +56,7 @@ highlight(page: Page, selector: string, kind?: ShotKind, timeoutMs?: number): Pr
 | `kind?`      | `ShotKind` | `'focus'` | —           |
 | `timeoutMs?` | `number`   | `10_000`  | —           |
 
-**Returns**：`Promise<void>`
+**Returns**: `Promise<void>`
 
 #### `clearHighlights`
 
@@ -68,7 +68,7 @@ clearHighlights(page: Page): Promise<void>
 | --------- | ------ | ------- | ----------- |
 | `page`    | `Page` | —       | —           |
 
-**Returns**：`Promise<void>`
+**Returns**: `Promise<void>`
 
 #### `captureStep`
 
@@ -83,7 +83,7 @@ captureStep(page: Page, testInfo: TestInfo, name: string, options?: CaptureStepO
 | `name`     | `string`             | —       | —           |
 | `options?` | `CaptureStepOptions` | `{}`    | —           |
 
-**Returns**：`Promise<string>`
+**Returns**: `Promise<string>`
 
 #### `maskEmail`
 
@@ -95,7 +95,7 @@ maskEmail(value: string): string
 | --------- | -------- | ------- | ----------- |
 | `value`   | `string` | —       | —           |
 
-**Returns**：`string`
+**Returns**: `string`
 
 #### `redact`
 
@@ -107,7 +107,7 @@ redact<T>(value: T): T
 | --------- | ---- | ------- | ----------- |
 | `value`   | `T`  | —       | —           |
 
-**Returns**：`T`
+**Returns**: `T`
 
 #### `retry`
 
@@ -120,7 +120,7 @@ retry<T>(task: (attempt: number) => Promise<T>, options?: RetryOptions): Promise
 | `task`     | `(attempt: number) => Promise<T>` | —       | —           |
 | `options?` | `RetryOptions`                    | `{}`    | —           |
 
-**Returns**：`Promise<T>`
+**Returns**: `Promise<T>`
 
 #### `createTempDir`
 
@@ -132,7 +132,7 @@ createTempDir(options?: TempDirOptions): Promise<string>
 | ---------- | ---------------- | ------- | ----------- |
 | `options?` | `TempDirOptions` | `{}`    | —           |
 
-**Returns**：`Promise<string>`
+**Returns**: `Promise<string>`
 
 #### `removeTempDir`
 
@@ -144,7 +144,7 @@ removeTempDir(dir: string): Promise<void>
 | --------- | -------- | ------- | ----------- |
 | `dir`     | `string` | —       | —           |
 
-**Returns**：`Promise<void>`
+**Returns**: `Promise<void>`
 
 #### `withTempDir`
 
@@ -157,7 +157,7 @@ withTempDir<T>(task: (dir: string) => Promise<T>, options?: TempDirOptions): Pro
 | `task`     | `(dir: string) => Promise<T>` | —       | —           |
 | `options?` | `TempDirOptions`              | `{}`    | —           |
 
-**Returns**：`Promise<T>`
+**Returns**: `Promise<T>`
 
 #### `waitFor`
 
@@ -170,7 +170,7 @@ waitFor<T>(probe: () => T | Promise<T>, options?: WaitForOptions): Promise<T>
 | `probe`    | `() => T \| Promise<T>` | —       | —           |
 | `options?` | `WaitForOptions`        | `{}`    | —           |
 
-**Returns**：`Promise<T>`
+**Returns**: `Promise<T>`
 
 ### Classes
 

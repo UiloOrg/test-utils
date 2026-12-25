@@ -1,7 +1,7 @@
 {
   "name": "@uilo/test-utils",
   "version": "1.0.0",
-  "description": "Uilo 共享测试工具：隔离目录、条件等待、重试、脱敏、截图高亮与 HTML 报告",
+  "description": "Uilo shared test utilities: isolated directories, conditional waits, retries, redaction, screenshot highlights and HTML reports",
   "type": "module",
   "license": "MIT",
   "sideEffects": false,
