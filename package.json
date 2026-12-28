@@ -1,6 +1,6 @@
 {
   "name": "@uilo/test-utils",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Uilo shared test utilities: isolated directories, conditional waits, retries, redaction, screenshot highlights and HTML reports",
   "type": "module",
   "license": "MIT",
