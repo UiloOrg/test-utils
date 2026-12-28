@@ -76,7 +76,9 @@ function statusTexts(zh: boolean): Record<Status, string> {
 function evidenceTexts(zh: boolean): Record<Evidence, string> {
   return {
     ok: zh ? '截图齐全' : 'Screenshots attached',
-    'not-applicable': zh ? '无截图（已声明 not-applicable）' : 'No screenshots (declared not-applicable)',
+    'not-applicable': zh
+      ? '无截图（已声明 not-applicable）'
+      : 'No screenshots (declared not-applicable)',
     missing: zh ? '缺少截图' : 'Missing screenshots',
   };
 }
@@ -96,7 +98,9 @@ function statsTexts(zh: boolean) {
 function actionTexts(zh: boolean) {
   return {
     run: (runId: string, startedAt: string, duration: string) =>
-      zh ? `运行 ${runId} · ${startedAt} · 耗时 ${duration}` : `Run ${runId} · ${startedAt} · ${duration}`,
+      zh
+        ? `运行 ${runId} · ${startedAt} · 耗时 ${duration}`
+        : `Run ${runId} · ${startedAt} · ${duration}`,
     conclusion: (text: string) => (zh ? `结论：${text}` : `Conclusion: ${text}`),
     retries: (count: number) =>
       zh ? ` · 重试 ${count} 次` : ` · ${count} ${count === 1 ? 'retry' : 'retries'}`,
@@ -259,7 +263,9 @@ const verdicts: Record<VerdictKind, (stats: Stats, zh: boolean) => Verdict> = {
   empty: (_stats, zh) => ({
     label: zh ? '无有效用例' : 'No valid cases',
     tone: 'warn',
-    text: zh ? '本次运行没有发现可执行的 E2E 用例。' : 'No executable E2E cases were found in this run.',
+    text: zh
+      ? '本次运行没有发现可执行的 E2E 用例。'
+      : 'No executable E2E cases were found in this run.',
   }),
   failed: (stats, zh) => ({
     label: zh ? '未通过' : 'Failed',

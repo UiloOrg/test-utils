@@ -42,8 +42,7 @@
     "test:coverage": "vitest run --coverage --coverage.reportsDirectory=coverage --coverage.reporter=json-summary --coverage.reporter=text",
     "format:check": "prettier --check .",
     "ci": "uilo-ci",
-    "test:rules": "uilo-agents-md check",
-    "prepare": "simple-git-hooks"
+    "test:rules": "uilo-agents-md check"
   },
   "peerDependencies": {
     "@playwright/test": ">=1.49.0"
